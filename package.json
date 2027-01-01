@@ -1,0 +1,21 @@
+{
+  "name": "avnihospital-backend",
+  "version": "1.0.0",
+  "description": "Super-fast Node.js + PostgreSQL backend for Avni Hospital",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "compression": "^1.8.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "nodemailer": "^6.10.0",
+    "pg": "^8.13.3"
+  }
+}
+
