@@ -39,8 +39,12 @@ async function createAppointment(req, res) {
     const booking = result.rows[0];
     cache.del(CACHE_KEY);
 
-    // Non-blocking email dispatch for instant API response
-    sendAppointmentEmail(booking).catch((err) => console.error("Async email error:", err.message));
+    // Await email dispatch on serverless so Vercel doesn't freeze before SMTP finishes
+    try {
+      await sendAppointmentEmail(booking);
+    } catch (err) {
+      console.error("Email error:", err.message);
+    }
 
     return res.status(201).json({
       success: true,

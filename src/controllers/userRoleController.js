@@ -243,16 +243,22 @@ async function createUser(req, res) {
 
     const createdUser = result.rows[0];
 
-    // Send welcome email to user's Gmail/email (non-blocking)
-    sendUserWelcomeEmail({
-      name: createdUser.name,
-      email: createdUser.email,
-      password,
-      roleName,
-      isSuperadmin: superFlag,
-    }).catch((err) => console.error("Welcome email error:", err.message));
+    // Await email on serverless (Vercel freezes container right after res.json)
+    let emailSent = false;
+    try {
+      const info = await sendUserWelcomeEmail({
+        name: createdUser.name,
+        email: createdUser.email,
+        password,
+        roleName,
+        isSuperadmin: superFlag,
+      });
+      emailSent = Boolean(info);
+    } catch (err) {
+      console.error("Welcome email error:", err.message);
+    }
 
-    return res.status(201).json({ success: true, user: createdUser });
+    return res.status(201).json({ success: true, emailSent, user: createdUser });
   } catch (err) {
     console.error("Create User Error:", err);
     return res.status(400).json({ success: false, error: err.message || "Failed to create user." });
